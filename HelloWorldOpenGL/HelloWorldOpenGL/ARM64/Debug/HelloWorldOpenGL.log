@@ -1,0 +1,10 @@
+﻿  Application.cpp
+  Application4.cpp
+  IndexBuffer.cpp
+  Renderer.cpp
+  VertexArray.cpp
+C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\VertexArray.cpp(28,98): warning C4312: 'type cast': conversion from 'unsigned int' to 'const void *' of greater size
+  VertexBuffer.cpp
+  Generating Code...
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+  HelloWorldOpenGL.vcxproj -> C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\ARM64\Debug\HelloWorldOpenGL.exe
