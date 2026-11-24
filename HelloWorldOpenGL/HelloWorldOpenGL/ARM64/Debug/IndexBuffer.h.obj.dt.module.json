@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "HelloWorldOpenGL\\ARM64\\Debug\\IndexBuffer.obj",
+            "outputs": [
+                "HelloWorldOpenGL\\ARM64\\Debug\\IndexBuffer.h.obj.dt.module.json",
+                "HelloWorldOpenGL\\ARM64\\Debug\\IndexBuffer.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

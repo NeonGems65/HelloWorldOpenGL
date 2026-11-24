@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include <numbers>
 
 #include "Renderer.h"
 
@@ -147,6 +148,8 @@ int main(void)
     std::cout << glGetString(GL_VERSION) << std::endl;
     {
 
+         
+
         float positions[] = {
            -0.5f, -0.5f,    // 0
             0.5f,  -0.5f,   // 1
@@ -158,6 +161,57 @@ int main(void)
             0, 1, 2, // The First triangle's indices path
             2, 3, 0 // The Second triangle's indice path
         };
+
+        //std::vector<float> positions;
+        //std::vector<unsigned int> indices;
+
+        ///* n is # of quads, and positions and indices should get populated inside the function */
+        //void genCurveCoords(std::vector<float>&positions, std::vector<unsigned int>&indices, unsigned int n) {
+        //    
+        //    if (n < 3)
+        //        { n = 3; }
+        //    struct p0 { float x = 3.0f; float y = 0.0f; }// (x coordinate, y coordinate)
+        //    struct p1 { float x = 1.5f; float y = 0.0f; }// (x coordinate, y coordinate)
+        //    //p2;
+        //    //p3;
+        //    float pi = std::numbers::pi<float>;
+        //    float angleToRotate = (3 * pi ) / 2n);
+        //    for (int i = 0; i < n; i++) {
+
+        //        if (i = 0) {
+        //            p2 = matrixMultipication([p0.x, p0.y] * [cos(angleToRotate) | -sin(angleToRotate),
+        //                sin(angleToRotate) | cos(angleToRotate)]
+
+        //                p3 = matrixMultipication([p1.x, p1.y] * [cos(angleToRotate) | -sin(angleToRotate),
+        //                    sin(angleToRotate) | cos(angleToRotate)]
+
+        //                    positions.add(p0, p1, p2, p3)
+        //                    indices.add(2i, 2i + 2, 2i + 1, // triangle 1
+        //                        2i + 1, 2i + 2, 2i + 3); // triangle 2
+        //        }
+
+        //        else {
+
+
+        //            p2 = matrixMultipication([p2.x, p2.y] * [cos(angleToRotate) | -sin(angleToRotate),
+        //                sin(angleToRotate) | cos(angleToRotate)]
+
+        //                p3 = matrixMultipication([p3.x, p3.y] * [cos(angleToRotate) | -sin(angleToRotate),
+        //                    sin(angleToRotate) | cos(angleToRotate)]
+
+        //                    positions.add(p2, p3)
+        //                    indices.add(2i, 2i + 2, 2i + 1, // triangle 3
+        //                        2i + 1, 2i + 2, 2i + 3); // triangle 4
+
+
+
+        //        }
+
+        //    }
+        //};
+
+
+
 
         unsigned int vao;
         GLCall(glGenVertexArrays(1, &vao));
@@ -224,7 +278,7 @@ int main(void)
 
             glEnd();
 
-
+            
 
 
 

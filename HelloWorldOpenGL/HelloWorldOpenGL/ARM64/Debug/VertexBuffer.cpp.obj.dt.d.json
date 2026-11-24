@@ -1,0 +1,14 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbuffer.cpp",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbuffer.h",
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\renderer.h",
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\dependencies\\glew\\include\\gl\\glew.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}
