@@ -6,6 +6,8 @@
 #include <string>
 #include <sstream>
 #include <numbers>
+#include <Eigen/Dense>
+
 
 #include "Renderer.h"
 
@@ -114,6 +116,79 @@ static unsigned int CreateShader(const std::string& vertexShader, const std::str
 
 }
 
+/* n is # of quads, and positions and indices should get populated inside the function */
+void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& indices, unsigned int n) {
+
+    if (n < 3)
+    {
+        n = 3;
+    }
+    struct Point0 { float x = 3.0f; float y = 0.0f; };// (x coordinate, y coordinate)
+    struct Point1 { float x = 1.5f; float y = 0.0f; };// (x coordinate, y coordinate)
+    struct Point2;
+    struct Point3;
+    float pi = std::numbers::pi_v<float>;
+    float angleToRotate = (3 * pi) / 2*n;
+
+    // Defining Angle Matrix
+    Eigen::MatrixXf AngleMatrix(2, 2);
+    AngleMatrix(0, 0) = cos(angleToRotate);
+    AngleMatrix(0, 1) = -sin(angleToRotate);
+    AngleMatrix(1, 0) = sin(angleToRotate);
+    AngleMatrix(1, 1) = cos(angleToRotate);
+
+    Eigen::MatrixXf p2Matrix;
+    Eigen::MatrixXf p3Matrix;
+
+    for (unsigned int i = 0; i < n; i++) {
+
+        if (i == 0) {
+
+            // Defining P0 matrix
+            Eigen::MatrixXf p0Matrix(2, 1);
+            Point0 p0;
+            p0Matrix(0, 0) = p0.x;
+            p0Matrix(0, 1) = p0.y;
+            // Matrix Multpication between AngleMatrix and p0Matrix
+            p2Matrix = AngleMatrix * p0Matrix;
+
+            // Defining P1 Matrix
+            Eigen::MatrixXf p1Matrix(2, 1);
+            Point0 p1;
+            p1Matrix(0, 0) = p1.x;
+            p1Matrix(0, 1) = p1.y;
+            // Matrix Multpication between AngleMatrix and p1Matrix
+            p3Matrix = AngleMatrix * p1Matrix;
+
+            positions.insert(positions.end(), { p0.x, p0.y, p1.x, p1.y, p2Matrix(0, 0), p2Matrix(1, 0), p3Matrix(0, 0), p3Matrix(1,0) });
+            indices.insert(indices.end(), { 2 * i,      2 * 1 + 2,  2 * i + 1,
+                                            2 * i + 1,  2 * 1 + 2,  2 * 1 + 3});
+        }
+        else {
+
+            p2Matrix = AngleMatrix * p2Matrix;
+            p3Matrix = AngleMatrix * p3Matrix;
+
+            positions.insert(positions.end(), { p2Matrix(0, 0), p2Matrix(1, 0), p3Matrix(0, 0), p3Matrix(1,0) });
+            indices.insert(indices.end(), { 2 * i,      2 * 1 + 2,  2 * i + 1,
+                                            2 * i + 1,  2 * 1 + 2,  2 * 1 + 3 });
+
+        }
+
+
+        
+
+
+            
+
+       
+
+
+     }
+
+    }
+
+
 
 int main(void)
 {
@@ -150,65 +225,25 @@ int main(void)
 
          
 
-        float positions[] = {
-           -0.5f, -0.5f,    // 0
-            0.5f,  -0.5f,   // 1
-            0.5f, 0.5f,     // 2
-           -0.5f,  0.5f,    // 3
-        };
-
-        unsigned int indices[] = {
-            0, 1, 2, // The First triangle's indices path
-            2, 3, 0 // The Second triangle's indice path
-        };
-
-        //std::vector<float> positions;
-        //std::vector<unsigned int> indices;
-
-        ///* n is # of quads, and positions and indices should get populated inside the function */
-        //void genCurveCoords(std::vector<float>&positions, std::vector<unsigned int>&indices, unsigned int n) {
-        //    
-        //    if (n < 3)
-        //        { n = 3; }
-        //    struct p0 { float x = 3.0f; float y = 0.0f; }// (x coordinate, y coordinate)
-        //    struct p1 { float x = 1.5f; float y = 0.0f; }// (x coordinate, y coordinate)
-        //    //p2;
-        //    //p3;
-        //    float pi = std::numbers::pi<float>;
-        //    float angleToRotate = (3 * pi ) / 2n);
-        //    for (int i = 0; i < n; i++) {
-
-        //        if (i = 0) {
-        //            p2 = matrixMultipication([p0.x, p0.y] * [cos(angleToRotate) | -sin(angleToRotate),
-        //                sin(angleToRotate) | cos(angleToRotate)]
-
-        //                p3 = matrixMultipication([p1.x, p1.y] * [cos(angleToRotate) | -sin(angleToRotate),
-        //                    sin(angleToRotate) | cos(angleToRotate)]
-
-        //                    positions.add(p0, p1, p2, p3)
-        //                    indices.add(2i, 2i + 2, 2i + 1, // triangle 1
-        //                        2i + 1, 2i + 2, 2i + 3); // triangle 2
-        //        }
-
-        //        else {
-
-
-        //            p2 = matrixMultipication([p2.x, p2.y] * [cos(angleToRotate) | -sin(angleToRotate),
-        //                sin(angleToRotate) | cos(angleToRotate)]
-
-        //                p3 = matrixMultipication([p3.x, p3.y] * [cos(angleToRotate) | -sin(angleToRotate),
-        //                    sin(angleToRotate) | cos(angleToRotate)]
-
-        //                    positions.add(p2, p3)
-        //                    indices.add(2i, 2i + 2, 2i + 1, // triangle 3
-        //                        2i + 1, 2i + 2, 2i + 3); // triangle 4
-
-
-
-        //        }
-
-        //    }
+        //float positions[] = {
+        //   -0.5f, -0.5f,    // 0
+        //    0.5f,  -0.5f,   // 1
+        //    0.5f, 0.5f,     // 2
+        //   -0.5f,  0.5f,    // 3
         //};
+
+        //unsigned int indices[] = {
+        //    0, 1, 2, // The First triangle's indices path
+        //    2, 3, 0 // The Second triangle's indice path
+        //};
+
+        std::vector<float> positions;
+        std::vector<unsigned int> indices;
+
+        genCurveCoords(positions, indices, 8);
+
+
+        
 
 
 
