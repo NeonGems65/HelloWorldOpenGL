@@ -1,3 +1,3 @@
-﻿  Application4.cpp
-C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\Application4.cpp(144,25): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+﻿  VertexArray.cpp
+C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\VertexArray.cpp(29,3): warning C4312: 'type cast': conversion from 'unsigned int' to 'const void *' of greater size
   HelloWorldOpenGL.vcxproj -> C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\ARM64\Debug\HelloWorldOpenGL.exe

@@ -260,7 +260,8 @@ int main(void)
 
         VertexBufferLayout layout;
 
-        GLCall(layout.Push<float>(8));
+        // 2 is the number of 
+        GLCall(layout.Push<float>(2));
 
         GLCall(va.AddBuffer(vb, layout));
         GLCall(va.Bind());
