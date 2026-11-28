@@ -175,8 +175,8 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
             std::cout << testP << "\n" << std::endl;
 
             positions.insert(positions.end(), { p0.x, p0.y, p1.x, p1.y, p2Matrix(0, 0), p2Matrix(1, 0), p3Matrix(0, 0), p3Matrix(1,0) });
-            indices.insert(indices.end(), { 2 * i,      2 * 1 + 2,  2 * i + 1,
-                                            2 * i + 1,  2 * 1 + 2,  2 * 1 + 3});
+            indices.insert(indices.end(), { 2 * i,      2 * i + 2,  2 * i + 1,
+                                            2 * i + 1,  2 * i + 2,  2 * i + 3});
         }
         else {
 
@@ -185,8 +185,8 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
             p3Matrix = AngleMatrix * p3Matrix;
 
             positions.insert(positions.end(), { p2Matrix(0, 0), p2Matrix(1, 0), p3Matrix(0, 0), p3Matrix(1,0) });
-            indices.insert(indices.end(), { 2 * i,      2 * 1 + 2,  2 * i + 1,
-                                            2 * i + 1,  2 * 1 + 2,  2 * 1 + 3 });
+            indices.insert(indices.end(), { 2 * i,      2 * i + 2,  2 * i + 1,
+                                            2 * i + 1,  2 * i + 2,  2 * i + 3 });
 
         }
      }
@@ -260,18 +260,18 @@ int main(void)
 
         VertexBufferLayout layout;
 
-        // 2 is the number of 
+        // 2 is the number of points per vertices
         GLCall(layout.Push<float>(2));
 
         GLCall(va.AddBuffer(vb, layout));
         GLCall(va.Bind());
 
         
-        GLCall(IndexBuffer ib(&indices, 12));
+        GLCall(IndexBuffer ib(&indices, 18));
 
 
-        ShaderProgramSource source = ParseShader("res/shaders/Basicc.shader");
-        unsigned int shader = CreateShader(source.VertexSource, source.FragmentSource);
+        GLCall(ShaderProgramSource source = ParseShader("res/shaders/Basicc.shader"));
+        GLCall(unsigned int shader = CreateShader(source.VertexSource, source.FragmentSource));
         GLCall(glUseProgram(shader));
 
 
@@ -303,7 +303,7 @@ int main(void)
             GLCall(ib.Bind());
 
             // Will draw the buffer that is currently binded to memory (similar to state machine)
-            GLCall(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr));
+            GLCall(glDrawElements(GL_TRIANGLES, 8, GL_UNSIGNED_INT, nullptr));
           
 
             
@@ -314,7 +314,9 @@ int main(void)
 
             r += increment;
 
-            glEnd();
+            glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
+
+            GLCall(glEnd());
 
             
 
