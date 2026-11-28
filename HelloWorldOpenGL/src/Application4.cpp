@@ -123,8 +123,21 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
     {
         n = 3;
     }
+
     struct Point0 { float x = 3.0f; float y = 0.0f; };// (x coordinate, y coordinate)
+    // Defining P0 matrix
+    Eigen::MatrixXf p0Matrix(2, 1);
+    Point0 p0;
+    p0Matrix(0, 0) = p0.x;
+    p0Matrix(1, 0) = p0.y;
+
     struct Point1 { float x = 1.5f; float y = 0.0f; };// (x coordinate, y coordinate)
+    // Defining P1 Matrix
+    Eigen::MatrixXf p1Matrix(2, 1);
+    Point1 p1;
+    p1Matrix(0, 0) = p1.x;
+    p1Matrix(1, 0) = p1.y;
+
     struct Point2;
     struct Point3;
     float pi = std::numbers::pi_v<float>;
@@ -137,36 +150,21 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
     AngleMatrix(1, 0) = sin(angleToRotate);
     AngleMatrix(1, 1) = cos(angleToRotate);
 
+    Eigen::MatrixXf p2Matrix(2, 1);
+    Eigen::MatrixXf p3Matrix(2, 1);
+
     
 
     for (unsigned int i = 0; i < n; i++) {
 
         if (i == 0) {
 
-            Eigen::MatrixXf p2Matrix(2,1);
-            Eigen::MatrixXf p3Matrix(2,1);
-
-            // Defining P0 matrix
-            Eigen::MatrixXf p0Matrix(2, 1);
-            Point0 p0;
-            p0Matrix(0, 0) = p0.x;
-
-
-
-            p0Matrix(1, 0) = p0.y;
-
-
-
             // Matrix Multpication between AngleMatrix and p0Matrix
             p2Matrix = AngleMatrix * p0Matrix;
 
-            // Defining P1 Matrix
-            Eigen::MatrixXf p1Matrix(2, 1);
-            Point1 p1;
-            p1Matrix(0, 0) = p1.x;
-            p1Matrix(1, 0) = p1.y;
             // Matrix Multpication between AngleMatrix and p1Matrix
             p3Matrix = AngleMatrix * p1Matrix;
+
             float testP = p2Matrix(0, 0);
             std::cout << testP << "\n" << std::endl;
             testP = p2Matrix(1, 0);
@@ -182,9 +180,7 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
         }
         else {
 
-            Eigen::MatrixXf p2Matrix(2, 1);
-            Eigen::MatrixXf p3Matrix(2, 1);
-
+    
             p2Matrix = AngleMatrix * p2Matrix;
             p3Matrix = AngleMatrix * p3Matrix;
 
