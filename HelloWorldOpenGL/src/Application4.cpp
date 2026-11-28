@@ -128,7 +128,7 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
     struct Point2;
     struct Point3;
     float pi = std::numbers::pi_v<float>;
-    float angleToRotate = (3 * pi) / 2*n;
+    float angleToRotate = (3.0 * pi) / (2.0 * (float) n);
 
     // Defining Angle Matrix
     Eigen::MatrixXf AngleMatrix(2, 2);
@@ -137,34 +137,53 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
     AngleMatrix(1, 0) = sin(angleToRotate);
     AngleMatrix(1, 1) = cos(angleToRotate);
 
-    Eigen::MatrixXf p2Matrix;
-    Eigen::MatrixXf p3Matrix;
+    
 
     for (unsigned int i = 0; i < n; i++) {
 
         if (i == 0) {
 
+            Eigen::MatrixXf p2Matrix(2,1);
+            Eigen::MatrixXf p3Matrix(2,1);
+
             // Defining P0 matrix
             Eigen::MatrixXf p0Matrix(2, 1);
             Point0 p0;
             p0Matrix(0, 0) = p0.x;
-            p0Matrix(0, 1) = p0.y;
+
+
+
+            p0Matrix(1, 0) = p0.y;
+
+
+
             // Matrix Multpication between AngleMatrix and p0Matrix
             p2Matrix = AngleMatrix * p0Matrix;
 
             // Defining P1 Matrix
             Eigen::MatrixXf p1Matrix(2, 1);
-            Point0 p1;
+            Point1 p1;
             p1Matrix(0, 0) = p1.x;
-            p1Matrix(0, 1) = p1.y;
+            p1Matrix(1, 0) = p1.y;
             // Matrix Multpication between AngleMatrix and p1Matrix
             p3Matrix = AngleMatrix * p1Matrix;
+            float testP = p2Matrix(0, 0);
+            std::cout << testP << "\n" << std::endl;
+            testP = p2Matrix(1, 0);
+            std::cout << testP << "\n" << std::endl;
+            testP = p3Matrix(0, 0);
+            std::cout << testP << "\n" << std::endl;
+            testP = p3Matrix(1, 0);
+            std::cout << testP << "\n" << std::endl;
 
             positions.insert(positions.end(), { p0.x, p0.y, p1.x, p1.y, p2Matrix(0, 0), p2Matrix(1, 0), p3Matrix(0, 0), p3Matrix(1,0) });
             indices.insert(indices.end(), { 2 * i,      2 * 1 + 2,  2 * i + 1,
                                             2 * i + 1,  2 * 1 + 2,  2 * 1 + 3});
         }
         else {
+
+            Eigen::MatrixXf p2Matrix(2, 1);
+            Eigen::MatrixXf p3Matrix(2, 1);
 
             p2Matrix = AngleMatrix * p2Matrix;
             p3Matrix = AngleMatrix * p3Matrix;
@@ -174,18 +193,7 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
                                             2 * i + 1,  2 * 1 + 2,  2 * 1 + 3 });
 
         }
-
-
-        
-
-
-            
-
-       
-
-
      }
-
     }
 
 
@@ -240,31 +248,29 @@ int main(void)
         std::vector<float> positions;
         std::vector<unsigned int> indices;
 
-        genCurveCoords(positions, indices, 8);
-
-
+        genCurveCoords(positions, indices, 3);
         
-
-
-
-
         unsigned int vao;
         GLCall(glGenVertexArrays(1, &vao));
         GLCall(glBindVertexArray(vao));
 
-        VertexArray va;
-        GLCall(VertexBuffer vb(positions, 4 * 2 * sizeof(float)));
+        VertexArray va; 
+        // if n = 3, that makes 8 points in total with 6 triangles
+        // if n = 4, that makes 10 points with 8 triangles
+        // if n = 5, that makes 12 points with 10 triangles
+
+        // 2nd parameter in vb (size) is defiend by vertices * sizeOf(vertexFormat);
+        GLCall(VertexBuffer vb(&positions, 8 * sizeof(float)));
 
         VertexBufferLayout layout;
 
-        GLCall(layout.Push<float>(2));
+        GLCall(layout.Push<float>(8));
 
         GLCall(va.AddBuffer(vb, layout));
         GLCall(va.Bind());
 
         
-
-        GLCall(IndexBuffer ib(indices, 6));
+        GLCall(IndexBuffer ib(&indices, 12));
 
 
         ShaderProgramSource source = ParseShader("res/shaders/Basicc.shader");
