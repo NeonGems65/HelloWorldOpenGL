@@ -124,14 +124,15 @@ void genCurveCoords(std::vector<float>& positions, std::vector<unsigned int>& in
         n = 3;
     }
 
-    struct Point0 { float x = 3.0f; float y = 0.0f; };// (x coordinate, y coordinate)
+    // x and y must be between -1 and 1
+    struct Point0 { float x = 0.8f; float y = 0.0f; };// (x coordinate, y coordinate)
     // Defining P0 matrix
     Eigen::MatrixXf p0Matrix(2, 1);
     Point0 p0;
     p0Matrix(0, 0) = p0.x;
     p0Matrix(1, 0) = p0.y;
 
-    struct Point1 { float x = 1.5f; float y = 0.0f; };// (x coordinate, y coordinate)
+    struct Point1 { float x = 0.4f; float y = 0.0f; };// (x coordinate, y coordinate)
     // Defining P1 Matrix
     Eigen::MatrixXf p1Matrix(2, 1);
     Point1 p1;
@@ -234,17 +235,20 @@ int main(void)
         //    0.5f,  -0.5f,   // 1
         //    0.5f, 0.5f,     // 2
         //   -0.5f,  0.5f,    // 3
+
+        //   0.9f, 0.6f
         //};
 
         //unsigned int indices[] = {
         //    0, 1, 2, // The First triangle's indices path
-        //    2, 3, 0 // The Second triangle's indice path
+        //    2, 3, 0, // The Second triangle's indice path
+        //    0, 2, 4
         //};
 
         std::vector<float> positions;
         std::vector<unsigned int> indices;
 
-        genCurveCoords(positions, indices, 3);
+        genCurveCoords(positions, indices, 100);
         
         unsigned int vao;
         GLCall(glGenVertexArrays(1, &vao));
@@ -255,8 +259,13 @@ int main(void)
         // if n = 4, that makes 10 points with 8 triangles
         // if n = 5, that makes 12 points with 10 triangles
 
-        // 2nd parameter in vb (size) is defiend by vertices * sizeOf(vertexFormat);
-        GLCall(VertexBuffer vb(&positions, 8 * sizeof(float)));
+
+        //       1st parameter needs direct access to data, if you make data = &positions, it doesn't point to the data.
+        // Instead, you need to pass positions.data, to get to the array of positions directly.
+        // 
+        // 2nd parameter in vb (size) is defiend by...
+        // vertices * floats in each vertex (for x and y coords, 2 floats in each vertex) * sizeOf(vertexFormat)
+        GLCall(VertexBuffer vb(positions.data(), static_cast<unsigned int>(positions.size() * sizeof(float))));
 
         VertexBufferLayout layout;
 
@@ -266,8 +275,8 @@ int main(void)
         GLCall(va.AddBuffer(vb, layout));
         GLCall(va.Bind());
 
-        
-        GLCall(IndexBuffer ib(&indices, 18));
+        // (data: index data, size: how many indices)
+        GLCall(IndexBuffer ib(indices.data(), static_cast<unsigned int>(indices.size())));
 
 
         GLCall(ShaderProgramSource source = ParseShader("res/shaders/Basicc.shader"));
@@ -303,7 +312,8 @@ int main(void)
             GLCall(ib.Bind());
 
             // Will draw the buffer that is currently binded to memory (similar to state machine)
-            GLCall(glDrawElements(GL_TRIANGLES, 8, GL_UNSIGNED_INT, nullptr));
+            // count = # of indices
+            GLCall(glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_INT, nullptr));
           
 
             
@@ -314,9 +324,8 @@ int main(void)
 
             r += increment;
 
-            glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
+            //glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
 
-            GLCall(glEnd());
 
             
 
