@@ -366,7 +366,8 @@
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbuffer.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\indexbuffer.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexarray.h",
-            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbufferlayout.h"
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbufferlayout.h",
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\shader.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
