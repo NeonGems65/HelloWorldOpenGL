@@ -195,7 +195,7 @@ int main(void)
         vb.UnBind();
         ib.UnBind();
        
-
+        Renderer renderer;
 
         float r = 0.0f;
         float increment = 0.05f;
@@ -204,16 +204,13 @@ int main(void)
         while (!glfwWindowShouldClose(window))
         {
             /* Render here */
-            GLCall(glClear(GL_COLOR_BUFFER_BIT));
-
+            renderer.Clear();
 
             shader.Bind();
             shader.SetUniform4f("u_Color", r, 0.3f, 0.8f, 1.0f);
 
-            /*Now to define the vertex attribute for the triangle*/
-
-            GLCall(va.Bind());
-            GLCall(ib.Bind());
+            renderer.Draw(va, ib, shader);
+           
 
             // Will draw the buffer that is currently binded to memory (similar to state machine)
             // count = # of indices

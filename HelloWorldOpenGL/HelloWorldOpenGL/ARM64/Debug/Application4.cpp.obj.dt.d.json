@@ -363,10 +363,10 @@
             "c:\\eigen-5.0.1\\eigen\\src\\eigenvalues\\matrixbaseeigenvalues.h",
             "c:\\eigen-5.0.1\\eigen\\src\\core\\util\\reenablestupidwarnings.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\renderer.h",
-            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbuffer.h",
-            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\indexbuffer.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexarray.h",
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbuffer.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\vertexbufferlayout.h",
+            "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\indexbuffer.h",
             "c:\\users\\ishaa\\onedrive\\documents\\github\\helloworldopengl\\helloworldopengl\\src\\shader.h"
         ],
         "ImportedModules": [],

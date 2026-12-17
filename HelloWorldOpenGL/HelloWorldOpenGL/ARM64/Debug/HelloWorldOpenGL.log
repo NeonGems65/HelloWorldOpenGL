@@ -1,3 +1,15 @@
 ﻿  Application4.cpp
 C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\Application4.cpp(48,25): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-  HelloWorldOpenGL.vcxproj -> C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\ARM64\Debug\HelloWorldOpenGL.exe
+  IndexBuffer.cpp
+  Renderer.cpp
+  Shader.cpp
+  VertexArray.cpp
+C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\Renderer.h(22,15): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'src/VertexArray.cpp')
+  
+C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\Renderer.h(22,32): error C2143: syntax error: missing ',' before '&'
+  (compiling source file 'src/VertexArray.cpp')
+  
+C:\Users\Ishaa\OneDrive\Documents\GitHub\HelloWorldOpenGL\HelloWorldOpenGL\src\VertexArray.cpp(29,3): warning C4312: 'type cast': conversion from 'unsigned int' to 'const void *' of greater size
+  VertexBuffer.cpp
+  Generating Code...
